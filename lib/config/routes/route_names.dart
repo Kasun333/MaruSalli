@@ -1,0 +1,9 @@
+/// Named route path constants.
+class RouteNames {
+  RouteNames._();
+
+  static const String splash  = '/';
+  static const String login   = '/login';
+  static const String home    = '/home';
+  static const String profile = '/profile';
+}

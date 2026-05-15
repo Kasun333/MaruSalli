@@ -14,7 +14,6 @@ class LoginPage extends ConsumerWidget {
     final state = ref.watch(authViewModelProvider);
     final vm    = ref.read(authViewModelProvider.notifier);
 
-    // Side-effect: navigate or show snackbar after state changes.
     ref.listen<AuthState>(authViewModelProvider, (_, next) {
       if (next is AuthAuthenticated) {
         context.go(RouteNames.home);
@@ -42,10 +41,13 @@ class LoginPage extends ConsumerWidget {
             children: [
               const SizedBox(height: 40),
               // Logo / Branding
-              Icon(
-                Icons.account_balance_wallet_rounded,
-                size: 72,
-                color: Theme.of(context).colorScheme.primary,
+              Hero(
+                tag: 'logo',
+                child: Image.asset(
+                  'assets/images/logo.png',
+                  height: 120,
+                  fit: BoxFit.contain,
+                ),
               ),
               const SizedBox(height: 16),
               Text(

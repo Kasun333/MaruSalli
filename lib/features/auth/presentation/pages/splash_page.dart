@@ -34,18 +34,16 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     });
 
     return Scaffold(
+      backgroundColor: Colors.black, // Matching the logo background
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.account_balance_wallet_rounded,
-              size: 96,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-            const SizedBox(height: 24),
-            const CircularProgressIndicator(),
-          ],
+        child: Hero(
+          tag: 'logo',
+          child: Image.asset(
+            'assets/images/logo.png',
+            width: 200,
+            height: 200,
+            fit: BoxFit.contain,
+          ),
         ),
       ),
     );
